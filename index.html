@@ -89,6 +89,29 @@
     display:flex;align-items:center;justify-content:center;
   }
 
+  /* ---- Provider tabs ---- */
+  .provider-tabs{display:flex;gap:8px;margin-bottom:18px;}
+  .ptab{
+    flex:1;
+    background:var(--panel-alt);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:10px 12px;
+    border-radius:9px;
+    font-size:13.5px;
+    font-family:'Noto Sans Myanmar',sans-serif;
+    font-weight:600;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .ptab.active{
+    color:#1a1305;
+    background:linear-gradient(180deg,#f6ce6b,#e8b23a);
+    border-color:transparent;
+  }
+  .provider-block{display:none;}
+  .provider-block.active{display:block;}
+
   /* ---- Settings form ---- */
   label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;}
   input[type=text],input[type=password],select{
@@ -278,9 +301,9 @@
 <div class="wrap">
 
   <header>
-    <div class="eyebrow">Gemini · Client-side only</div>
+    <div class="eyebrow">Gemini · AssemblyAI · Client-side only</div>
     <h1>စာတန်းခန်း</h1>
-    <p>ဗီဒီယိုကို တင်လိုက်ရုံနဲ့ Gemini က အသံကို နားထောင်ပြီး စာသားထုတ်ပေးပါလိမ့်မယ်။ သင့် API key ကို ဒီစက်ထဲမှာပဲ ထားသိမ်းပြီး Google ဆီကိုပဲ တိုက်ရိုက်ပို့မှာဖြစ်လို့ ဘယ်ဆာဗာကိုမှ ကူးပို့မှာ မဟုတ်ပါဘူး။</p>
+    <p>ဗီဒီယိုကို တင်လိုက်ရုံနဲ့ Gemini (သို့) AssemblyAI က အသံကို နားထောင်ပြီး စာသားထုတ်ပေးပါလိမ့်မယ်။ သင့် API key ကို ဒီစက်ထဲမှာပဲ ထားသိမ်းပြီး ရွေးထားတဲ့ ဝန်ဆောင်မှုဆီကိုပဲ တိုက်ရိုက်ပို့မှာဖြစ်လို့ ဘယ်ဆာဗာကိုမှ ကူးပို့မှာ မဟုတ်ပါဘူး။</p>
   </header>
 
   <div class="grid">
@@ -288,23 +311,41 @@
     <!-- LEFT COLUMN -->
     <div>
       <div class="card">
-        <h2><span class="num">1</span> Gemini ချိတ်ဆက်ရန်</h2>
+        <h2><span class="num">1</span> AI ဝန်ဆောင်မှု ချိတ်ဆက်ရန်</h2>
 
-        <div class="field">
-          <label for="apiKey">Gemini API Key</label>
-          <div class="keyrow">
-            <input type="password" id="apiKey" placeholder="AIzaSy...">
-            <button class="iconbtn" id="toggleKey" type="button">ပြ</button>
-          </div>
-          <div class="hint">Key မရှိသေးရင် <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--gold)">Google AI Studio</a> မှာ အခမဲ့ ရယူနိုင်ပါတယ်။</div>
+        <div class="provider-tabs">
+          <button type="button" class="ptab active" id="tabGemini" data-provider="gemini">Gemini</button>
+          <button type="button" class="ptab" id="tabAssembly" data-provider="assemblyai">AssemblyAI</button>
         </div>
 
-        <div class="field">
-          <label for="modelSelect">မော်ဒယ်</label>
-          <select id="modelSelect">
-            <option value="gemini-3.6-flash" selected>Gemini 3.6 Flash — အသစ်ဆုံး (default)</option>
-            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite — ပိုမြန်/ပိုသက်သာ</option>
-          </select>
+        <div id="geminiSettings" class="provider-block active">
+          <div class="field">
+            <label for="apiKey">Gemini API Key</label>
+            <div class="keyrow">
+              <input type="password" id="apiKey" placeholder="AIzaSy...">
+              <button class="iconbtn" id="toggleKey" type="button">ပြ</button>
+            </div>
+            <div class="hint">Key မရှိသေးရင် <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--gold)">Google AI Studio</a> မှာ အခမဲ့ ရယူနိုင်ပါတယ်။</div>
+          </div>
+
+          <div class="field">
+            <label for="modelSelect">မော်ဒယ်</label>
+            <select id="modelSelect">
+              <option value="gemini-3.6-flash" selected>Gemini 3.6 Flash — အသစ်ဆုံး (default)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite — ပိုမြန်/ပိုသက်သာ</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="assemblySettings" class="provider-block">
+          <div class="field">
+            <label for="aaiKey">AssemblyAI API Key</label>
+            <div class="keyrow">
+              <input type="password" id="aaiKey" placeholder="c1a2b3...">
+              <button class="iconbtn" id="toggleAaiKey" type="button">ပြ</button>
+            </div>
+            <div class="hint">Key မရှိသေးရင် <a href="https://www.assemblyai.com/app/api-keys" target="_blank" style="color:var(--gold)">AssemblyAI Dashboard</a> မှာ အခမဲ့ ရယူနိုင်ပါတယ်။ ဗီဒီယိုအရွယ်အစားကြီးရင်လည်း သုံးလို့ရပါတယ် (20MB ကန့်သတ်ချက် မရှိပါ)။</div>
+          </div>
         </div>
 
         <div class="row2">
@@ -335,7 +376,7 @@
         <div id="dropzone" class="dropzone">
           <div class="icon">🎬</div>
           <div class="main-txt">ဗီဒီယိုဖိုင်ကို ဒီနေရာသို့ ဆွဲချပါ (သို့) နှိပ်၍ ရွေးပါ</div>
-          <div class="sub-txt">mp4 / mov / webm — ~14MB အောက် (၁-၂ မိနစ်ခန့်) ဗီဒီယိုများအတွက် အကောင်းဆုံးအလုပ်လုပ်ပါတယ်</div>
+          <div class="sub-txt" id="dropzoneHint">mp4 / mov / webm — Gemini ရွေးထားရင် ~14MB အောက် ဗီဒီယိုအတွက် အကောင်းဆုံးအလုပ်လုပ်ပါတယ်</div>
         </div>
         <input type="file" id="fileInput" accept="video/*">
 
@@ -371,7 +412,7 @@
 
   </div>
 
-  <footer>သင့် API key နှင့် ဗီဒီယိုကို Google Gemini API ဆီသို့သာ တိုက်ရိုက်ပို့ပါသည် — အခြားဆာဗာ မပါဝင်ပါ</footer>
+  <footer>သင့် API key နှင့် ဗီဒီယိုကို သင်ရွေးထားသော ဝန်ဆောင်မှု (Gemini သို့မဟုတ် AssemblyAI) ဆီသို့သာ တိုက်ရိုက်ပို့ပါသည် — အခြားဆာဗာ မပါဝင်ပါ</footer>
 </div>
 
 <script>
@@ -383,6 +424,36 @@
   const modelSelect = $('modelSelect');
   const langSelect = $('langSelect');
   const tsToggle = $('tsToggle');
+
+  const aaiKeyInput = $('aaiKey');
+  const toggleAaiKeyBtn = $('toggleAaiKey');
+  const tabGemini = $('tabGemini');
+  const tabAssembly = $('tabAssembly');
+  const geminiSettings = $('geminiSettings');
+  const assemblySettings = $('assemblySettings');
+  const dropzoneHint = $('dropzoneHint');
+
+  let currentProvider = 'gemini';
+
+  function setProvider(p){
+    currentProvider = p;
+    tabGemini.classList.toggle('active', p === 'gemini');
+    tabAssembly.classList.toggle('active', p === 'assemblyai');
+    geminiSettings.classList.toggle('active', p === 'gemini');
+    assemblySettings.classList.toggle('active', p === 'assemblyai');
+    dropzoneHint.textContent = p === 'gemini'
+      ? 'mp4 / mov / webm — Gemini ရွေးထားရင် ~14MB အောက် ဗီဒီယိုအတွက် အကောင်းဆုံးအလုပ်လုပ်ပါတယ်'
+      : 'mp4 / mov / webm — AssemblyAI နဲ့ဆိုရင် ဗီဒီယိုအရွယ်အစား ပိုကြီးလည်း သုံးလို့ရပါတယ်';
+    updateSizeWarning();
+  }
+  tabGemini.addEventListener('click', () => setProvider('gemini'));
+  tabAssembly.addEventListener('click', () => setProvider('assemblyai'));
+
+  toggleAaiKeyBtn.addEventListener('click', () => {
+    const hidden = aaiKeyInput.type === 'password';
+    aaiKeyInput.type = hidden ? 'text' : 'password';
+    toggleAaiKeyBtn.textContent = hidden ? 'ဝှက်' : 'ပြ';
+  });
 
   const dropzone = $('dropzone');
   const fileInput = $('fileInput');
@@ -447,9 +518,7 @@
     transcribeBtn.disabled = false;
     transcribeBtn.textContent = 'စာသားထုတ်မည်';
 
-    if (file.size > 14 * 1024 * 1024) {
-      showError('ဖိုင်က ~14MB ထက် ကြီးပါတယ် — Gemini ရဲ့ တိုက်ရိုက်တင်ခွင့် (20MB) ကို ကျော်နိုင်ပါတယ်။ ဗီဒီယိုကို တိုတောင်း/resolution လျှော့ချပြီး ပြန်စမ်းကြည့်ပါ။', true);
-    }
+    updateSizeWarning();
     resetTranscript();
   }
 
@@ -464,6 +533,15 @@
     resetTranscript();
     hideError();
   });
+
+  function updateSizeWarning(){
+    if (!currentFile) { hideError(); return; }
+    if (currentProvider === 'gemini' && currentFile.size > 14 * 1024 * 1024) {
+      showError('ဖိုင်က ~14MB ထက် ကြီးပါတယ် — Gemini ရဲ့ တိုက်ရိုက်တင်ခွင့် (20MB) ကို ကျော်နိုင်ပါတယ်။ ဗီဒီယိုကို တိုတောင်း/resolution လျှော့ချပါ (သို့) AssemblyAI ကို ပြောင်းသုံးပါ။', true);
+    } else {
+      hideError();
+    }
+  }
 
   function resetTranscript(){
     lastRawText = '';
@@ -525,9 +603,15 @@ ${langInstruction}
 
   // ---------- Transcribe ----------
   transcribeBtn.addEventListener('click', async () => {
-    const apiKey = apiKeyInput.value.trim();
-    if (!apiKey) { showError('Gemini API key ရိုက်ထည့်ပါ။'); apiKeyInput.focus(); return; }
     if (!currentFile) { showError('ဗီဒီယိုဖိုင် တင်ပါ။'); return; }
+
+    const provider = currentProvider;
+    const apiKey = provider === 'gemini' ? apiKeyInput.value.trim() : aaiKeyInput.value.trim();
+    if (!apiKey) {
+      showError(provider === 'gemini' ? 'Gemini API key ရိုက်ထည့်ပါ။' : 'AssemblyAI API key ရိုက်ထည့်ပါ။');
+      (provider === 'gemini' ? apiKeyInput : aaiKeyInput).focus();
+      return;
+    }
 
     hideError();
     transcribeBtn.disabled = true;
@@ -535,51 +619,14 @@ ${langInstruction}
     captionTxt.classList.remove('idle');
 
     try {
-      setStatus('ဗီဒီယိုကို ဖတ်နေသည်…', true);
-      captionTxt.textContent = 'ဗီဒီယိုကို ဖတ်နေသည်';
-      const base64 = await fileToBase64(currentFile);
-
-      setStatus('Gemini ထံ ပေးပို့ပြီး စာသားထုတ်နေသည် — ဗီဒီယိုအရှည်ပေါ်မူတည်၍ ခဏစောင့်ပေးပါ…', true);
-      captionTxt.textContent = 'Gemini က နားထောင်နေသည်…';
-
-      const model = getModel();
-      const payload = {
-        contents: [{
-          parts: [
-            { inline_data: { mime_type: currentFile.type || 'video/mp4', data: base64 } },
-            { text: buildPrompt() }
-          ]
-        }],
-        generationConfig: { temperature: 0.2 }
-      };
-
-      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify(payload)
-      });
-
-      const data = await resp.json();
-
-      if (!resp.ok) {
-        const msg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${resp.status}`;
-        throw new Error(msg);
+      if (provider === 'gemini') {
+        await transcribeWithGemini(apiKey);
+      } else {
+        await transcribeWithAssemblyAI(apiKey);
       }
-
-      const candidate = data.candidates && data.candidates[0];
-      const text = candidate && candidate.content && candidate.content.parts
-        ? candidate.content.parts.map(p => p.text || '').join('\n').trim()
-        : '';
-
-      if (!text) {
-        throw new Error('Gemini ထံမှ စာသား ပြန်မလာပါ။ ဗီဒီယိုကို ပြန်စစ်ကြည့်ပါ (သို့) model အခြားတစ်ခု ပြောင်းစမ်းကြည့်ပါ။');
-      }
-
-      renderTranscript(text);
       captionTxt.textContent = 'စာသားထုတ်ပြီးပါပြီ ✓';
       captionTxt.classList.add('idle');
       setStatus('ပြီးပါပြီ ✓', false);
-
     } catch (err) {
       console.error(err);
       showError('အမှားဖြစ်သွားပါတယ်: ' + err.message);
@@ -590,6 +637,142 @@ ${langInstruction}
       transcribeBtn.disabled = false;
     }
   });
+
+  // ---------- Gemini flow ----------
+  async function transcribeWithGemini(apiKey){
+    setStatus('ဗီဒီယိုကို ဖတ်နေသည်…', true);
+    captionTxt.textContent = 'ဗီဒီယိုကို ဖတ်နေသည်';
+    const base64 = await fileToBase64(currentFile);
+
+    setStatus('Gemini ထံ ပေးပို့ပြီး စာသားထုတ်နေသည် — ဗီဒီယိုအရှည်ပေါ်မူတည်၍ ခဏစောင့်ပေးပါ…', true);
+    captionTxt.textContent = 'Gemini က နားထောင်နေသည်…';
+
+    const model = getModel();
+    const payload = {
+      contents: [{
+        parts: [
+          { inline_data: { mime_type: currentFile.type || 'video/mp4', data: base64 } },
+          { text: buildPrompt() }
+        ]
+      }],
+      generationConfig: { temperature: 0.2 }
+    };
+
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      const msg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${resp.status}`;
+      throw new Error(msg);
+    }
+
+    const candidate = data.candidates && data.candidates[0];
+    const text = candidate && candidate.content && candidate.content.parts
+      ? candidate.content.parts.map(p => p.text || '').join('\n').trim()
+      : '';
+
+    if (!text) {
+      throw new Error('Gemini ထံမှ စာသား ပြန်မလာပါ။ ဗီဒီယိုကို ပြန်စစ်ကြည့်ပါ (သို့) model အခြားတစ်ခု ပြောင်းစမ်းကြည့်ပါ။');
+    }
+
+    renderTranscript(text);
+  }
+
+  // ---------- AssemblyAI flow ----------
+  function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+  function assemblyLangParams(){
+    const lang = langSelect.value;
+    if (lang === 'my') return { language_code: 'my' };
+    if (lang === 'en') return { language_code: 'en' };
+    return { language_detection: true };
+  }
+
+  async function transcribeWithAssemblyAI(apiKey){
+    setStatus('ဗီဒီယိုကို AssemblyAI သို့ upload လုပ်နေသည်…', true);
+    captionTxt.textContent = 'Upload လုပ်နေသည်…';
+
+    const uploadResp = await fetch('https://api.assemblyai.com/v2/upload', {
+      method: 'POST',
+      headers: { authorization: apiKey },
+      body: currentFile
+    });
+    const uploadData = await uploadResp.json();
+    if (!uploadResp.ok || !uploadData.upload_url) {
+      throw new Error((uploadData && uploadData.error) || `Upload မအောင်မြင်ပါ (HTTP ${uploadResp.status})`);
+    }
+
+    setStatus('Transcription job တင်နေသည်…', true);
+    captionTxt.textContent = 'Job စတင်နေသည်…';
+
+    const jobResp = await fetch('https://api.assemblyai.com/v2/transcript', {
+      method: 'POST',
+      headers: { authorization: apiKey, 'content-type': 'application/json' },
+      body: JSON.stringify({ audio_url: uploadData.upload_url, ...assemblyLangParams() })
+    });
+    const jobData = await jobResp.json();
+    if (!jobResp.ok || !jobData.id) {
+      throw new Error((jobData && jobData.error) || `Job စတင်မရပါ (HTTP ${jobResp.status})`);
+    }
+
+    let result = jobData;
+    let tries = 0;
+    const maxTries = 120; // ~6 minutes at 3s interval
+    while (result.status !== 'completed' && result.status !== 'error') {
+      if (tries++ >= maxTries) throw new Error('စောင့်ချိန် ကြာလွန်းနေပါတယ် — ဗီဒီယိုက ရှည်လွန်းနိုင်ပါတယ်။');
+      await sleep(3000);
+      setStatus(`AssemblyAI က နားထောင်နေသည် (${result.status})…`, true);
+      captionTxt.textContent = 'AssemblyAI က နားထောင်နေသည်…';
+      const pollResp = await fetch(`https://api.assemblyai.com/v2/transcript/${jobData.id}`, {
+        headers: { authorization: apiKey }
+      });
+      result = await pollResp.json();
+    }
+
+    if (result.status === 'error') {
+      throw new Error(result.error || 'AssemblyAI transcription မအောင်မြင်ပါ။');
+    }
+    if (!result.text) {
+      throw new Error('AssemblyAI ထံမှ စာသား ပြန်မလာပါ။');
+    }
+
+    if (tsToggle.checked) {
+      const srtResp = await fetch(`https://api.assemblyai.com/v2/transcript/${jobData.id}/srt`, {
+        headers: { authorization: apiKey }
+      });
+      const srtText = await srtResp.text();
+      renderTranscript(srtToTimestampedText(srtText));
+    } else {
+      renderTranscript(result.text);
+    }
+  }
+
+  function srtToTimestampedText(srt){
+    const blocks = srt.replace(/\r/g, '').trim().split(/\n\n+/);
+    const lines = [];
+    for (const block of blocks) {
+      const blockLines = block.split('\n');
+      if (blockLines.length < 3) continue;
+      const timeLine = blockLines[1];
+      const startRaw = timeLine.split('-->')[0].trim();
+      const text = blockLines.slice(2).join(' ').trim();
+      if (!text) continue;
+      lines.push(`[${srtTimeToLabel(startRaw)}] ${text}`);
+    }
+    return lines.join('\n');
+  }
+
+  function srtTimeToLabel(t){
+    const [hms, ms] = t.split(',');
+    const [h, m, s] = hms.split(':').map(Number);
+    const pad = n => String(n).padStart(2, '0');
+    return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+  }
 
   // ---------- Render ----------
   function renderTranscript(text){
